@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>減重健康效益衛教圖</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    background: #f8fafc;
+    min-height: 100vh;
+  }
+
+  /* TAB SYSTEM */
+  .tab-btn { cursor: pointer; border: none; background: none; }
+  #tab-5:checked ~ .page-5, #tab-10:checked ~ .page-10, #tab-15:checked ~ .page-15 { display: block; }
+  #tab-5:checked ~ .page-10, #tab-5:checked ~ .page-15,
+  #tab-10:checked ~ .page-5, #tab-10:checked ~ .page-15,
+  #tab-15:checked ~ .page-5, #tab-15:checked ~ .page-10 { display: none; }
+  input[type=radio] { display: none; }
+
+  #tab-5:checked ~ .tabs label[for=tab-5],
+  #tab-10:checked ~ .tabs label[for=tab-10],
+  #tab-15:checked ~ .tabs label[for=tab-15] {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+  }
+  #tab-5:checked ~ .tabs label[for=tab-5] { background: #16a34a; color: #fff; border-color: #16a34a; }
+  #tab-10:checked ~ .tabs label[for=tab-10] { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  #tab-15:checked ~ .tabs label[for=tab-15] { background: #7e22ce; color: #fff; border-color: #7e22ce; }
+
+  .page { display: none; }
+
+  /* HEADER */
+  .site-header {
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .site-header .logo { display: flex; align-items: center; gap: 12px; }
+  .site-header .logo-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .site-header .logo-text { color: #fff; }
+  .site-header .logo-text small { display: block; font-size: 10px; letter-spacing: 3px; opacity: 0.75; text-transform: uppercase; }
+  .site-header .logo-text strong { font-size: 16px; font-weight: 900; letter-spacing: 1px; }
+  .badge-ev {
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px; padding: 6px 16px; color: #fff; font-size: 12px; letter-spacing: 1px;
+  }
+
+  /* HERO */
+  .hero { text-align: center; padding: 40px 20px 28px; }
+  .hero .big-icon { font-size: 54px; margin-bottom: 10px; line-height: 1; }
+  .hero .badge-main {
+    display: inline-block; color: #fff; font-size: 13px; font-weight: 900;
+    padding: 5px 22px; border-radius: 24px; letter-spacing: 2px; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(22px,5vw,38px); font-weight: 900; margin: 0 0 10px; line-height: 1.3; letter-spacing: 1px; }
+  .hero .sub { font-size: 14px; font-weight: 700; margin: 0 0 4px; }
+  .hero .sub2 { font-size: 12px; color: #9ca3af; }
+
+  /* TABS */
+  .tabs {
+    display: flex; gap: 10px; justify-content: center;
+    padding: 0 20px; margin-bottom: 32px;
+  }
+  .tabs label {
+    flex: 1; max-width: 140px; padding: 14px 10px; text-align: center;
+    background: #fff; border: 2px solid #e5e7eb; border-radius: 16px;
+    cursor: pointer; transition: all 0.3s ease; color: #6b7280;
+  }
+  .tabs label .tab-icon { font-size: 22px; display: block; margin-bottom: 4px; }
+  .tabs label .tab-pct { font-size: 22px; font-weight: 900; letter-spacing: -1px; display: block; }
+  .tabs label .tab-lbl { font-size: 10px; letter-spacing: 1px; display: block; margin-top: 3px; opacity: 0.8; }
+
+  /* SECTION TITLE */
+  .sec-title {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px; padding: 0 4px;
+  }
+  .sec-bar { width: 5px; height: 26px; border-radius: 4px; flex-shrink: 0; }
+  .sec-title h2 { font-size: 16px; font-weight: 900; letter-spacing: 1px; }
+  .sec-title .count {
+    color: #fff; border-radius: 20px; padding: 2px 12px;
+    font-size: 11px; font-weight: 800;
+  }
+
+  /* GRID */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card {
+    background: #fff; border-radius: 16px; padding: 18px 16px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.06); position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 56px; height: 56px; border-radius: 0 16px 0 56px;
+    opacity: 0.07;
+  }
+  .card .tag {
+    display: inline-block; font-size: 9px; font-weight: 800;
+    padding: 2px 9px; border-radius: 10px; letter-spacing: 1px; margin-bottom: 10px;
+  }
+  .card .c-icon { font-size: 30px; margin-bottom: 8px; display: block; line-height: 1; }
+  .card .c-title { font-size: 14px; font-weight: 900; margin-bottom: 6px; line-height: 1.3; }
+  .card .c-desc { font-size: 12px; color: #6b7280; line-height: 1.6; }
+
+  /* TIP BOX */
+  .tip-box {
+    background: #fff; border-radius: 16px; padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    border-left-width: 5px; border-left-style: solid;
+    border: 1.5px solid #e5e7eb;
+    margin-top: 20px;
+  }
+  .tip-box .tip-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .tip-box .tip-head span { font-size: 18px; }
+  .tip-box .tip-head strong { font-size: 13px; font-weight: 900; letter-spacing: 1px; }
+  .tip-box p { font-size: 13px; color: #374151; line-height: 1.8; }
+
+  /* BAR CHART */
+  .chart-box {
+    background: #fff; border-radius: 16px; padding: 20px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.06); border: 1.5px solid #e5e7eb; margin-top: 20px;
+  }
+  .chart-box .chart-title { font-size: 12px; font-weight: 900; color: #374151; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+  .chart-row { margin-bottom: 18px; }
+  .chart-row:last-child { margin-bottom: 0; }
+  .chart-row .row-label { font-size: 12px; color: #6b7280; font-weight: 700; margin-bottom: 8px; }
+  .bars { display: flex; gap: 6px; }
+  .bar-wrap { flex: 1; }
+  .bar-track { height: 28px; background: #f3f4f6; border-radius: 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; }
+  .bar-fill span { color: #fff; font-size: 10px; font-weight: 800; }
+  .bar-lbl { text-align: center; font-size: 10px; color: #9ca3af; margin-top: 4px; }
+
+  /* FOOTER */
+  .edu-footer {
+    background: rgba(255,255,255,0.55); border-radius: 14px; padding: 16px 20px;
+    font-size: 11px; color: #9ca3af; line-height: 1.8; text-align: center;
+    border: 1px solid rgba(255,255,255,0.9); margin-top: 28px;
+  }
+
+  /* INNER WRAPPER */
+  .inner { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+
+  /* PAGE BACKGROUNDS */
+  .page-5 { background: linear-gradient(160deg, #f0fdf4 0%, #dcfce7 60%, #bbf7d0 100%); min-height: 100vh; }
+  .page-10 { background: linear-gradient(160deg, #eff6ff 0%, #dbeafe 60%, #bfdbfe 100%); min-height: 100vh; }
+  .page-15 { background: linear-gradient(160deg, #fdf4ff 0%, #fae8ff 60%, #f3d4fe 100%); min-height: 100vh; }
+
+  .green-header { background: #16a34a; }
+  .blue-header { background: #1d4ed8; }
+  .purple-header { background: #7e22ce; }
+
+  @media (max-width: 400px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<input type="radio" name="tab" id="tab-5" checked>
+<input type="radio" name="tab" id="tab-10">
+<input type="radio" name="tab" id="tab-15">
+
+<!-- ===== PAGE 5% ===== -->
+<div class="page page-5">
+  <div class="site-header green-header">
+    <div class="logo">
+      <div class="logo-icon">🏥</div>
+      <div class="logo-text">
+        <small>Health Education</small>
+        <strong>體重管理衛教專區</strong>
+      </div>
+    </div>
+    <div class="badge-ev">📋 基於實證醫學</div>
+  </div>
+
+  <div class="hero">
+    <div class="big-icon">🌱</div>
+    <div class="badge-main" style="background:#16a34a;">減重目標 5%</div>
+    <h1 style="color:#14532d;">健康轉變的第一步</h1>
+    <p class="sub" style="color:#16a34a;">⚖️ 預計減少體重：約 3–5 公斤</p>
+    <p class="sub2">以體重 70kg 為例估算</p>
+  </div>
+
+  <div class="tabs">
+    <label for="tab-5">
+      <span class="tab-icon">🌱</span>
+      <span class="tab-pct">5%</span>
+      <span class="tab-lbl">初步改善</span>
+    </label>
+    <label for="tab-10">
+      <span class="tab-icon">💧</span>
+      <span class="tab-pct">10%</span>
+      <span class="tab-lbl">顯著進展</span>
+    </label>
+    <label for="tab-15">
+      <span class="tab-icon">⭐</span>
+      <span class="tab-pct">15%</span>
+      <span class="tab-lbl">深度緩解</span>
+    </label>
+  </div>
+
+  <div class="inner">
+    <div class="sec-title">
+      <div class="sec-bar" style="background:#16a34a;"></div>
+      <h2 style="color:#14532d;">主要健康效益</h2>
+      <span class="count" style="background:#16a34a;">6 項改善</span>
+    </div>
+
+    <div class="grid">
+      <div class="card" style="border:1.5px solid #86efac;">
+        <div class="card" style="border:none;padding:0;box-shadow:none;">
+          <div class="tag" style="background:#dcfce7;color:#166534;">代謝</div>
+          <span class="c-icon">🩸</span>
+          <div class="c-title" style="color:#14532d;">血糖控制</div>
+          <div class="c-desc">糖尿病風險降低 58%，每減 1kg 風險降低 16%</div>
+        </div>
+      </div>
+      <div class="card" style="border:1.5px solid #86efac;">
+        <div class="tag" style="background:#fee2e2;color:#991b1b;">心血管</div>
+        <span class="c-icon">💓</span>
+        <div class="c-title" style="color:#14532d;">血壓下降</div>
+        <div class="c-desc">收縮壓與舒張壓各降約 5 mmHg</div>
+      </div>
+      <div class="card" style="border:1.5px solid #86efac;">
+        <div class="tag" style="background:#dcfce7;color:#166534;">代謝</div>
+        <span class="c-icon">💧</span>
+        <div class="c-title" style="color:#14532d;">血脂改善</div>
+        <div class="c-desc">三酸甘油脂明顯下降，尤其糖尿病患者</div>
+      </div>
+      <div class="card" style="border:1.5px solid #86efac;">
+        <div class="tag" style="background:#fce7f3;color:#9d174d;">骨骼</div>
+        <span class="c-icon">🦵</span>
+        <div class="c-title" style="color:#14532d;">膝關節減壓</div>
+        <div class="c-desc">每減 1 磅，步行膝蓋負荷減少 4 倍</div>
+      </div>
+      <div class="card" style="border:1.5px solid #86efac;">
+        <div class="tag" style="background:#e0f2fe;color:#075985;">睡眠</div>
+        <span class="c-icon">😴</span>
+        <div class="c-title" style="color:#14532d;">睡眠改善</div>
+        <div class="c-desc">睡眠呼吸中止症狀開始緩解</div>
+      </div>
+      <div class="card" style="border:1.5px solid #86efac;">
+        <div class="tag" style="background:#f0fdf4;color:#166534;">精神</div>
+        <span class="c-icon">😊</span>
+        <div class="c-title" style="color:#14532d;">心理健康</div>
+        <div class="c-desc">憂鬱症狀、自我形象、生活品質提升</div>
+      </div>
+    </div>
+
+    <div class="tip-box" style="border-left:5px solid #16a34a;border-color:#86efac;box-shadow:0 4px 20px rgba(22,163,74,0.12);">
+      <div class="tip-head">
+        <span>💡</span>
+        <strong style="color:#14532d;">如何達到 5% 減重目標？</strong>
+      </div>
+      <p>每天少攝取 500 大卡，搭配 30 分鐘步行，持續 4–8 週可達成。這是一個親切、可持續的第一步！</p>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">📊 健康改善程度比較</div>
+      <div class="chart-row">
+        <div class="row-label">血糖控制</div>
+        <div class="bars">
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:70%;background:#22c55e;"><span>70%</span></div></div><div class="bar-lbl">減 5%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:85%;background:#3b82f6;"><span>85%</span></div></div><div class="bar-lbl">減 10%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:95%;background:#a855f7;"><span>95%</span></div></div><div class="bar-lbl">減 15%</div></div>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="row-label">心血管保護</div>
+        <div class="bars">
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:45%;background:#22c55e;"><span>45%</span></div></div><div class="bar-lbl">減 5%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:75%;background:#3b82f6;"><span>75%</span></div></div><div class="bar-lbl">減 10%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:90%;background:#a855f7;"><span>90%</span></div></div><div class="bar-lbl">減 15%</div></div>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="row-label">疾病緩解</div>
+        <div class="bars">
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:40%;background:#22c55e;"><span>40%</span></div></div><div class="bar-lbl">減 5%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:65%;background:#3b82f6;"><span>65%</span></div></div><div class="bar-lbl">減 10%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:88%;background:#a855f7;"><span>88%</span></div></div><div class="bar-lbl">減 15%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-footer">
+      ⚕️ 本衛教資料依據 Ryan DH &amp; Yockey SR (2017)、CDC 糖尿病預防計畫及 Obesity Evidence Hub 整理<br>
+      減重計畫請在醫師或營養師指導下進行，個人效果因人而異
+    </div>
+  </div>
+  <div style="height:48px;"></div>
+</div>
+
+<!-- ===== PAGE 10% ===== -->
+<div class="page page-10">
+  <div class="site-header blue-header">
+    <div class="logo">
+      <div class="logo-icon">🏥</div>
+      <div class="logo-text">
+        <small>Health Education</small>
+        <strong>體重管理衛教專區</strong>
+      </div>
+    </div>
+    <div class="badge-ev">📋 基於實證醫學</div>
+  </div>
+
+  <div class="hero">
+    <div class="big-icon">💧</div>
+    <div class="badge-main" style="background:#1d4ed8;">減重目標 10%</div>
+    <h1 style="color:#1e3a8a;">身體全面啟動修復模式</h1>
+    <p class="sub" style="color:#1d4ed8;">🫀 預計減少體重：約 7–10 公斤</p>
+    <p class="sub2">以體重 70kg 為例估算</p>
+  </div>
+
+  <div class="tabs">
+    <label for="tab-5">
+      <span class="tab-icon">🌱</span>
+      <span class="tab-pct">5%</span>
+      <span class="tab-lbl">初步改善</span>
+    </label>
+    <label for="tab-10">
+      <span class="tab-icon">💧</span>
+      <span class="tab-pct">10%</span>
+      <span class="tab-lbl">顯著進展</span>
+    </label>
+    <label for="tab-15">
+      <span class="tab-icon">⭐</span>
+      <span class="tab-pct">15%</span>
+      <span class="tab-lbl">深度緩解</span>
+    </label>
+  </div>
+
+  <div class="inner">
+    <div class="sec-title">
+      <div class="sec-bar" style="background:#1d4ed8;"></div>
+      <h2 style="color:#1e3a8a;">主要健康效益</h2>
+      <span class="count" style="background:#1d4ed8;">6 項改善</span>
+    </div>
+
+    <div class="grid">
+      <div class="card" style="border:1.5px solid #93c5fd;">
+        <div class="tag" style="background:#fee2e2;color:#991b1b;">心血管</div>
+        <span class="c-icon">❤️</span>
+        <div class="c-title" style="color:#1e3a8a;">心血管事件</div>
+        <div class="c-desc">主要心血管風險降低 21%，二次事件降低 24%</div>
+      </div>
+      <div class="card" style="border:1.5px solid #93c5fd;">
+        <div class="tag" style="background:#fff7ed;color:#9a3412;">免疫</div>
+        <span class="c-icon">🔥</span>
+        <div class="c-title" style="color:#1e3a8a;">慢性發炎</div>
+        <div class="c-desc">全身發炎指標顯著下降，降低血管損傷</div>
+      </div>
+      <div class="card" style="border:1.5px solid #93c5fd;">
+        <div class="tag" style="background:#fee2e2;color:#991b1b;">心血管</div>
+        <span class="c-icon">💊</span>
+        <div class="c-title" style="color:#1e3a8a;">血壓優化</div>
+        <div class="c-desc">糖尿病患者收縮壓再降約 9 mmHg</div>
+      </div>
+      <div class="card" style="border:1.5px solid #93c5fd;">
+        <div class="tag" style="background:#dcfce7;color:#166534;">代謝</div>
+        <span class="c-icon">🧬</span>
+        <div class="c-title" style="color:#1e3a8a;">膽固醇改善</div>
+        <div class="c-desc">LDL 壞膽固醇與三酸甘油脂大幅下降</div>
+      </div>
+      <div class="card" style="border:1.5px solid #93c5fd;">
+        <div class="tag" style="background:#dcfce7;color:#166534;">代謝</div>
+        <span class="c-icon">🩺</span>
+        <div class="c-title" style="color:#1e3a8a;">減藥可能</div>
+        <div class="c-desc">血糖控制改善，降血糖藥物用量可能減少</div>
+      </div>
+      <div class="card" style="border:1.5px solid #93c5fd;">
+        <div class="tag" style="background:#f5f3ff;color:#5b21b6;">消化</div>
+        <span class="c-icon">🌙</span>
+        <div class="c-title" style="color:#1e3a8a;">胃食道逆流</div>
+        <div class="c-desc">GERD 症狀顯著緩解，男性尤為明顯</div>
+      </div>
+    </div>
+
+    <div class="tip-box" style="border-left:5px solid #1d4ed8;border-color:#93c5fd;box-shadow:0 4px 20px rgba(29,78,216,0.12);">
+      <div class="tip-head">
+        <span>💡</span>
+        <strong style="color:#1e3a8a;">如何達到 10% 減重目標？</strong>
+      </div>
+      <p>持續 3–6 個月的均衡飲食調整與規律有氧運動（每週 150 分鐘）可達成，建議搭配飲食日記追蹤進度。</p>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">📊 健康改善程度比較</div>
+      <div class="chart-row">
+        <div class="row-label">血糖控制</div>
+        <div class="bars">
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:70%;background:#22c55e;"><span>70%</span></div></div><div class="bar-lbl">減 5%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:85%;background:#3b82f6;"><span>85%</span></div></div><div class="bar-lbl">減 10%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:95%;background:#a855f7;"><span>95%</span></div></div><div class="bar-lbl">減 15%</div></div>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="row-label">心血管保護</div>
+        <div class="bars">
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:45%;background:#22c55e;"><span>45%</span></div></div><div class="bar-lbl">減 5%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:75%;background:#3b82f6;"><span>75%</span></div></div><div class="bar-lbl">減 10%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:90%;background:#a855f7;"><span>90%</span></div></div><div class="bar-lbl">減 15%</div></div>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="row-label">疾病緩解</div>
+        <div class="bars">
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:40%;background:#22c55e;"><span>40%</span></div></div><div class="bar-lbl">減 5%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:65%;background:#3b82f6;"><span>65%</span></div></div><div class="bar-lbl">減 10%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:88%;background:#a855f7;"><span>88%</span></div></div><div class="bar-lbl">減 15%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-footer">
+      ⚕️ 本衛教資料依據 Ryan DH &amp; Yockey SR (2017)、CDC 糖尿病預防計畫及 Obesity Evidence Hub 整理<br>
+      減重計畫請在醫師或營養師指導下進行，個人效果因人而異
+    </div>
+  </div>
+  <div style="height:48px;"></div>
+</div>
+
+<!-- ===== PAGE 15% ===== -->
+<div class="page page-15">
+  <div class="site-header purple-header">
+    <div class="logo">
+      <div class="logo-icon">🏥</div>
+      <div class="logo-text">
+        <small>Health Education</small>
+        <strong>體重管理衛教專區</strong>
+      </div>
+    </div>
+    <div class="badge-ev">📋 基於實證醫學</div>
+  </div>
+
+  <div class="hero">
+    <div class="big-icon">⭐</div>
+    <div class="badge-main" style="background:#7e22ce;">減重目標 15%</div>
+    <h1 style="color:#3b0764;">疾病緩解．壽命延長</h1>
+    <p class="sub" style="color:#7e22ce;">🧬 預計減少體重：約 11–15 公斤</p>
+    <p class="sub2">以體重 70kg 為例估算</p>
+  </div>
+
+  <div class="tabs">
+    <label for="tab-5">
+      <span class="tab-icon">🌱</span>
+      <span class="tab-pct">5%</span>
+      <span class="tab-lbl">初步改善</span>
+    </label>
+    <label for="tab-10">
+      <span class="tab-icon">💧</span>
+      <span class="tab-pct">10%</span>
+      <span class="tab-lbl">顯著進展</span>
+    </label>
+    <label for="tab-15">
+      <span class="tab-icon">⭐</span>
+      <span class="tab-pct">15%</span>
+      <span class="tab-lbl">深度緩解</span>
+    </label>
+  </div>
+
+  <div class="inner">
+    <div class="sec-title">
+      <div class="sec-bar" style="background:#7e22ce;"></div>
+      <h2 style="color:#3b0764;">主要健康效益</h2>
+      <span class="count" style="background:#7e22ce;">6 項改善</span>
+    </div>
+
+    <div class="grid">
+      <div class="card" style="border:1.5px solid #d8b4fe;">
+        <div class="tag" style="background:#dcfce7;color:#166534;">代謝</div>
+        <span class="c-icon">🔄</span>
+        <div class="c-title" style="color:#3b0764;">糖尿病緩解</div>
+        <div class="c-desc">86% 減重超過 15kg 者可達完全緩解</div>
+      </div>
+      <div class="card" style="border:1.5px solid #d8b4fe;">
+        <div class="tag" style="background:#e0f2fe;color:#075985;">睡眠</div>
+        <span class="c-icon">🫁</span>
+        <div class="c-title" style="color:#3b0764;">睡眠呼吸中止</div>
+        <div class="c-desc">症狀顯著改善甚至完全消失</div>
+      </div>
+      <div class="card" style="border:1.5px solid #d8b4fe;">
+        <div class="tag" style="background:#ecfdf5;color:#065f46;">肝臟</div>
+        <span class="c-icon">🫀</span>
+        <div class="c-title" style="color:#3b0764;">脂肪肝修復</div>
+        <div class="c-desc">NASH 肝臟發炎與損傷明顯減輕</div>
+      </div>
+      <div class="card" style="border:1.5px solid #d8b4fe;">
+        <div class="tag" style="background:#fff7ed;color:#9a3412;">免疫</div>
+        <span class="c-icon">🧠</span>
+        <div class="c-title" style="color:#3b0764;">免疫系統</div>
+        <div class="c-desc">抗發炎免疫細胞比例顯著提升</div>
+      </div>
+      <div class="card" style="border:1.5px solid #d8b4fe;">
+        <div class="tag" style="background:#fdf2f8;color:#86198f;">預後</div>
+        <span class="c-icon">💀</span>
+        <div class="c-title" style="color:#3b0764;">死亡率下降</div>
+        <div class="c-desc">全因死亡風險長期追蹤降低 15–29%</div>
+      </div>
+      <div class="card" style="border:1.5px solid #d8b4fe;">
+        <div class="tag" style="background:#fce7f3;color:#9d174d;">骨骼</div>
+        <span class="c-icon">☀️</span>
+        <div class="c-title" style="color:#3b0764;">維生素D提升</div>
+        <div class="c-desc">停經後女性維生素D水平提升三倍</div>
+      </div>
+    </div>
+
+    <div class="tip-box" style="border-left:5px solid #7e22ce;border-color:#d8b4fe;box-shadow:0 4px 20px rgba(126,34,206,0.12);">
+      <div class="tip-head">
+        <span>💡</span>
+        <strong style="color:#3b0764;">如何達到 15% 減重目標？</strong>
+      </div>
+      <p>建議搭配醫療團隊（醫師、營養師、運動治療師）制定個人化計畫，長期維持是關鍵。必要時可評估藥物或手術輔助選項。</p>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">📊 健康改善程度比較</div>
+      <div class="chart-row">
+        <div class="row-label">血糖控制</div>
+        <div class="bars">
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:70%;background:#22c55e;"><span>70%</span></div></div><div class="bar-lbl">減 5%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:85%;background:#3b82f6;"><span>85%</span></div></div><div class="bar-lbl">減 10%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:95%;background:#a855f7;"><span>95%</span></div></div><div class="bar-lbl">減 15%</div></div>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="row-label">心血管保護</div>
+        <div class="bars">
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:45%;background:#22c55e;"><span>45%</span></div></div><div class="bar-lbl">減 5%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:75%;background:#3b82f6;"><span>75%</span></div></div><div class="bar-lbl">減 10%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:90%;background:#a855f7;"><span>90%</span></div></div><div class="bar-lbl">減 15%</div></div>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="row-label">疾病緩解</div>
+        <div class="bars">
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:40%;background:#22c55e;"><span>40%</span></div></div><div class="bar-lbl">減 5%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:65%;background:#3b82f6;"><span>65%</span></div></div><div class="bar-lbl">減 10%</div></div>
+          <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:88%;background:#a855f7;"><span>88%</span></div></div><div class="bar-lbl">減 15%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-footer">
+      ⚕️ 本衛教資料依據 Ryan DH &amp; Yockey SR (2017)、CDC 糖尿病預防計畫及 Obesity Evidence Hub 整理<br>
+      減重計畫請在醫師或營養師指導下進行，個人效果因人而異
+    </div>
+  </div>
+  <div style="height:48px;"></div>
+</div>
+
+</body>
+</html>
